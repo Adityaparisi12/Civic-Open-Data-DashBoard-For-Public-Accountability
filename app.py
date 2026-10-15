@@ -1,353 +1,7 @@
-# import streamlit as st
-# import pandas as pd
-
-# st.set_page_config(
-#     page_title="Civic Open Data Dashboard",
-#     page_icon="📊",
-#     layout="wide"
-# )
-
-# st.title("📊 Civic Open Data Dashboard")
-# st.write("Agriculture, Crime and Education Public Data")
-
-# # Load Excel files
-# agriculture = pd.read_excel("Data/Agriculture_Cleaned.xlsx")
-# crime = pd.read_excel("Data/Crime_Cleaned.xlsx")
-# education = pd.read_excel("Data/Education_Cleaned.xlsx")
-
-# st.success("All three datasets loaded successfully!")
-
-# # Select domain
-# domain = st.selectbox(
-#     "Select Domain",
-#     ["Agriculture", "Crime", "Education"]
-# )
-
-# if domain == "Agriculture":
-#     st.header("🌾 Agriculture Data")
-#     st.dataframe(agriculture, use_container_width=True)
-
-# elif domain == "Crime":
-#     st.header("🚨 Crime Data")
-#     st.dataframe(crime, use_container_width=True)
-
-# elif domain == "Education":
-#     st.header("🎓 Education Data")
-#     st.dataframe(education, use_container_width=True)
-
-#-----------------------------------------------------------------------------------------------------
-
-# second code...
-
-
-# import streamlit as st
-# import pandas as pd
-# import plotly.express as px
-
-# st.set_page_config(
-#     page_title="Civic Open Data Dashboard",
-#     page_icon="📊",
-#     layout="wide"
-# )
-
-# # --------------------------------------------------
-# # TITLE
-# # --------------------------------------------------
-
-# st.title("📊 Civic Open Data Dashboard")
-# st.write(
-#     "Public data dashboard for Agriculture, Crime and Education"
-# )
-
-# # --------------------------------------------------
-# # LOAD DATA
-# # --------------------------------------------------
-
-# agriculture = pd.read_excel("Data/Agriculture_Cleaned.xlsx")
-# crime = pd.read_excel("Data/Crime_Cleaned.xlsx")
-# education = pd.read_excel("Data/Education_Cleaned.xlsx")
-
-# # --------------------------------------------------
-# # DOMAIN SELECTION
-# # --------------------------------------------------
-
-# domain = st.selectbox(
-#     "Select Domain",
-#     ["Agriculture", "Crime", "Education"]
-# )
-
-# # ==================================================
-# # AGRICULTURE
-# # ==================================================
-
-# if domain == "Agriculture":
-
-#     st.header("🌾 Agriculture Dashboard")
-
-#     # Filters
-#     col1, col2 = st.columns(2)
-
-#     with col1:
-#         state = st.selectbox(
-#             "Select State",
-#             ["All"] + sorted(agriculture["State"].dropna().unique().tolist())
-#         )
-
-#     filtered = agriculture.copy()
-
-#     if state != "All":
-#         filtered = filtered[filtered["State"] == state]
-
-#     with col2:
-#         district = st.selectbox(
-#             "Select District",
-#             ["All"] + sorted(filtered["District"].dropna().unique().tolist())
-#         )
-
-#     if district != "All":
-#         filtered = filtered[filtered["District"] == district]
-
-#     # KPI cards
-#     c1, c2, c3, c4 = st.columns(4)
-
-#     c1.metric(
-#         "Total Records",
-#         len(filtered)
-#     )
-
-#     c2.metric(
-#         "Production",
-#         f"{filtered['Production_Tonnes'].sum():,.0f}"
-#     )
-
-#     c3.metric(
-#         "Cultivated Area",
-#         f"{filtered['Area_Cultivated_Hectares'].sum():,.0f}"
-#     )
-
-#     c4.metric(
-#         "Farmers",
-#         f"{filtered['Farmers_Count'].sum():,.0f}"
-#     )
-
-#     # Chart
-#     st.subheader("Production by District")
-
-#     district_production = (
-#         filtered.groupby("District")["Production_Tonnes"]
-#         .sum()
-#         .reset_index()
-#     )
-
-#     fig = px.bar(
-#         district_production,
-#         x="District",
-#         y="Production_Tonnes",
-#         title="Agricultural Production by District"
-#     )
-
-#     st.plotly_chart(fig, use_container_width=True)
-
-#     # Data
-#     st.subheader("Agriculture Data")
-
-#     st.dataframe(
-#         filtered,
-#         use_container_width=True
-#     )
-
-
-# # ==================================================
-# # CRIME
-# # ==================================================
-
-# elif domain == "Crime":
-
-#     st.header("🚨 Crime Dashboard")
-
-#     col1, col2 = st.columns(2)
-
-#     with col1:
-#         state = st.selectbox(
-#             "Select State",
-#             ["All"] + sorted(crime["State"].dropna().unique().tolist())
-#         )
-
-#     filtered = crime.copy()
-
-#     if state != "All":
-#         filtered = filtered[filtered["State"] == state]
-
-#     with col2:
-#         district = st.selectbox(
-#             "Select District",
-#             ["All"] + sorted(filtered["District"].dropna().unique().tolist())
-#         )
-
-#     if district != "All":
-#         filtered = filtered[filtered["District"] == district]
-
-#     # KPI cards
-#     c1, c2, c3, c4 = st.columns(4)
-
-#     c1.metric("Total Records", len(filtered))
-
-#     c2.metric(
-#         "Cases Reported",
-#         f"{filtered['Cases_Reported'].sum():,.0f}"
-#     )
-
-#     c3.metric(
-#         "Cases Solved",
-#         f"{filtered['Cases_Solved'].sum():,.0f}"
-#     )
-
-#     c4.metric(
-#         "Arrests",
-#         f"{filtered['Arrests'].sum():,.0f}"
-#     )
-
-#     # Chart
-#     st.subheader("Crime Cases by District")
-
-#     crime_district = (
-#         filtered.groupby("District")["Cases_Reported"]
-#         .sum()
-#         .reset_index()
-#     )
-
-#     fig = px.bar(
-#         crime_district,
-#         x="District",
-#         y="Cases_Reported",
-#         title="Reported Crime Cases by District"
-#     )
-
-#     st.plotly_chart(fig, use_container_width=True)
-
-#     # Data
-#     st.subheader("Crime Data")
-
-#     st.dataframe(
-#         filtered,
-#         use_container_width=True
-#     )
-
-
-# # ==================================================
-# # EDUCATION
-# # ==================================================
-
-# elif domain == "Education":
-
-#     st.header("🎓 Education Dashboard")
-
-#     col1, col2 = st.columns(2)
-
-#     with col1:
-#         state = st.selectbox(
-#             "Select State",
-#             ["All"] + sorted(education["State"].dropna().unique().tolist())
-#         )
-
-#     filtered = education.copy()
-
-#     if state != "All":
-#         filtered = filtered[filtered["State"] == state]
-
-#     with col2:
-#         district = st.selectbox(
-#             "Select District",
-#             ["All"] + sorted(filtered["District"].dropna().unique().tolist())
-#         )
-
-#     if district != "All":
-#         filtered = filtered[filtered["District"] == district]
-
-#     # KPI cards
-#     c1, c2, c3, c4 = st.columns(4)
-
-#     c1.metric(
-#         "Total Records",
-#         len(filtered)
-#     )
-
-#     c2.metric(
-#         "Schools",
-#         f"{filtered['Schools_Count'].sum():,.0f}"
-#     )
-
-#     c3.metric(
-#         "Students",
-#         f"{filtered['Students_Count'].sum():,.0f}"
-#     )
-
-#     c4.metric(
-#         "Teachers",
-#         f"{filtered['Teachers_Count'].sum():,.0f}"
-#     )
-
-#     # Chart 1
-#     st.subheader("Students by District")
-
-#     student_district = (
-#         filtered.groupby("District")["Students_Count"]
-#         .sum()
-#         .reset_index()
-#     )
-
-#     fig1 = px.bar(
-#         student_district,
-#         x="District",
-#         y="Students_Count",
-#         title="Students by District"
-#     )
-
-#     st.plotly_chart(
-#         fig1,
-#         use_container_width=True
-#     )
-
-#     # Chart 2
-#     st.subheader("Male vs Female Students")
-
-#     gender_data = pd.DataFrame({
-#         "Gender": ["Male", "Female"],
-#         "Students": [
-#             filtered["Male_Students"].sum(),
-#             filtered["Female_Students"].sum()
-#         ]
-#     })
-
-#     fig2 = px.pie(
-#         gender_data,
-#         names="Gender",
-#         values="Students",
-#         title="Male and Female Students"
-#     )
-
-#     st.plotly_chart(
-#         fig2,
-#         use_container_width=True
-#     )
-
-#     # Data table
-#     st.subheader("Education Data")
-
-#     st.dataframe(
-#         filtered,
-#         use_container_width=True
-#     )
-
-
-
-# -----------------------------------------------------------------------------------------------
-
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-
+import plotly.graph_objects as go
 
 # =========================================================
 # PAGE CONFIGURATION
@@ -355,59 +9,222 @@ import plotly.express as px
 
 st.set_page_config(
     page_title="Civic Open Data Dashboard",
-    page_icon="📊",
+    page_icon="🏛️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
+# Plotly visual theme
+PLOTLY_TEMPLATE = "plotly_white"
+STATE_COLORS = {
+    "Andhra Pradesh": "#2563EB",
+    "Telangana": "#7C3AED",
+    "Karnataka": "#059669"
+}
+DOMAIN_COLORS = {
+    "Agriculture": "#10B981",
+    "Crime": "#EF4444",
+    "Education": "#6366F1"
+}
+
 
 # =========================================================
-# CUSTOM CSS
+# MODERN CIVIC CSS THEME
 # =========================================================
 
 st.markdown("""
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-.main-title {
-    font-size: 42px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
 
-.subtitle {
-    font-size: 18px;
-    color: #666666;
-    margin-bottom: 25px;
-}
+    :root {
+        --primary: #1E3A8A;
+        --accent: #3B82F6;
+        --bg-soft: #F8FAFC;
+        --card-border: #E2E8F0;
+        --text-main: #0F172A;
+        --text-muted: #64748B;
+    }
 
-.section-title {
-    font-size: 28px;
-    font-weight: 650;
-    margin-top: 20px;
-}
+    .stApp {
+        background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 50%, #F1F5F9 100%);
+    }
 
+    /* Sidebar Styling */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #F0F4FF 0%, #F8FAFC 60%, #EEF2F6 100%);
+        border-right: 1px solid #CBD5E1;
+    }
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2 {
+        color: #1E3A8A;
+        font-weight: 800;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-bottom: 6px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
+        background: #DBEAFE;
+        border-color: #93C5FD;
+        transform: translateY(-1px);
+    }
+
+    /* Hero Banner */
+    .hero-container {
+        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+        border-radius: 20px;
+        padding: 36px 40px;
+        color: white;
+        margin-bottom: 24px;
+        box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+    .hero-container::after {
+        content: "";
+        position: absolute;
+        top: -40%;
+        right: -10%;
+        width: 320px;
+        height: 320px;
+        background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    .hero-tag {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(8px);
+        padding: 4px 14px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+    .hero-title {
+        font-size: clamp(28px, 3.2vw, 42px);
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        line-height: 1.15;
+        margin: 0 0 10px 0;
+    }
+    .hero-subtitle {
+        font-size: 15px;
+        color: #E2E8F0;
+        max-width: 650px;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    /* Metric Cards */
+    .metric-card {
+        padding: 20px 22px;
+        border-radius: 16px;
+        background: white;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 4px 15px -3px rgba(15, 23, 42, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -3px rgba(15, 23, 42, 0.09);
+    }
+    .metric-icon {
+        font-size: 26px;
+        margin-bottom: 8px;
+        display: inline-block;
+    }
+    .metric-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .metric-val {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--text-main);
+        line-height: 1.1;
+        margin: 4px 0 6px 0;
+    }
+    .metric-sub {
+        font-size: 12px;
+        color: #64748B;
+        font-weight: 500;
+    }
+
+    /* Accent borders for cards */
+    .card-green { border-top: 4px solid #10B981; }
+    .card-red { border-top: 4px solid #EF4444; }
+    .card-purple { border-top: 4px solid #8B5CF6; }
+    .card-blue { border-top: 4px solid #3B82F6; }
+
+    /* Plotly chart container */
+    div[data-testid="stPlotlyChart"] {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid #E2E8F0;
+        padding: 10px;
+        box-shadow: 0 4px 15px -3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Dataframe styling */
+    div[data-testid="stDataFrame"] {
+        border-radius: 14px;
+        border: 1px solid #E2E8F0;
+        background: white;
+        box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Filter selectboxes */
+    div[data-testid="stSelectbox"] label {
+        font-weight: 700;
+        color: #1E293B;
+        font-size: 13px;
+    }
+
+    .footer {
+        text-align: center;
+        color: #94A3B8;
+        font-size: 12px;
+        padding: 30px 0 10px 0;
+        font-weight: 500;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 
 # =========================================================
-# LOAD DATA
+# DATA LOADER
 # =========================================================
 
 @st.cache_data
 def load_data():
+    """Loads and standardizes the cleaned Excel datasets."""
+    try:
+        agriculture = pd.read_excel("Data/Agriculture_Cleaned.xlsx")
+    except Exception:
+        agriculture = pd.DataFrame()
 
-    agriculture = pd.read_excel(
-        "Data/Agriculture_Cleaned.xlsx"
-    )
+    try:
+        crime = pd.read_excel("Data/Crime_Cleaned.xlsx")
+    except Exception:
+        crime = pd.DataFrame()
 
-    crime = pd.read_excel(
-        "Data/Crime_Cleaned.xlsx"
-    )
-
-    education = pd.read_excel(
-        "Data/Education_Cleaned.xlsx"
-    )
+    try:
+        education = pd.read_excel("Data/Education_Cleaned.xlsx")
+    except Exception:
+        education = pd.DataFrame()
 
     return agriculture, crime, education
 
@@ -416,781 +233,489 @@ agriculture, crime, education = load_data()
 
 
 # =========================================================
-# SIDEBAR
+# SIDEBAR NAVIGATION
 # =========================================================
 
-st.sidebar.title("📊 Civic Dashboard")
+with st.sidebar:
+    st.markdown("### 🏛️ Civic Analytics")
+    st.caption("Public Open Data Portal")
+    st.markdown("---")
 
-st.sidebar.markdown("---")
+    domain = st.radio(
+        "Explore Domain",
+        [
+            "🏠 Overview",
+            "🌾 Agriculture",
+            "🚨 Crime",
+            "🎓 Education"
+        ],
+        index=0
+    )
 
-domain = st.sidebar.radio(
-    "Select Domain",
-    [
-        "🏠 Overview",
-        "🌾 Agriculture",
-        "🚨 Crime",
-        "🎓 Education"
-    ]
-)
+    st.markdown("---")
+    st.markdown("#### 📍 Coverage")
+    st.markdown("""
+    - **Andhra Pradesh**
+    - **Telangana**
+    - **Karnataka**
+    """)
 
-st.sidebar.markdown("---")
-
-st.sidebar.info(
-    """
-    **Civic Open Data Dashboard**
-
-    This dashboard presents public data
-    for Andhra Pradesh, Telangana and Karnataka.
-
-    Data domains:
-    - Agriculture
-    - Crime
-    - Education
-    """
-)
+    st.markdown("---")
+    st.info("💡 **Tip**: Use dropdowns in each domain to filter by State, District, and Year.")
 
 
 # =========================================================
-# HEADER
+# HERO HEADER BANNER
 # =========================================================
 
-st.markdown(
-    '<div class="main-title">📊 Civic Open Data Dashboard</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<div class="subtitle">'
-    'Public data visualization and accountability dashboard'
-    '</div>',
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="hero-container">
+    <div class="hero-tag">🇮🇳 Tri-State Open Data Observatory</div>
+    <h1 class="hero-title">Civic Open Data Dashboard</h1>
+    <p class="hero-subtitle">Interactive intelligence platform synthesizing public records across Agriculture, Public Safety, and Education for Andhra Pradesh, Telangana, and Karnataka.</p>
+</div>
+""", unsafe_allow_html=True)
 
 
 # =========================================================
-# OVERVIEW
+# DOMAIN: OVERVIEW
 # =========================================================
 
 if domain == "🏠 Overview":
 
-    st.header("🏠 Dashboard Overview")
+    st.markdown("### ✨ Cross-Domain Overview")
+    st.caption("Aggregated footprint across state administration records.")
 
-    st.write(
-        """
-        This dashboard provides an interactive view of public
-        information across Agriculture, Crime and Education.
-        Users can filter information by state and district
-        and explore the underlying records through charts
-        and tables.
-        """
-    )
+    total_records = len(agriculture) + len(crime) + len(education)
 
-    # -----------------------------------------------------
-    # DATASET SUMMARY
-    # -----------------------------------------------------
+    # 4 Quick Metric Cards
+    m1, m2, m3, m4 = st.columns(4)
+    with m1:
+        st.markdown(f"""
+        <div class="metric-card card-blue">
+            <div class="metric-icon">📑</div>
+            <div class="metric-title">Total Records</div>
+            <div class="metric-val">{total_records:,}</div>
+            <div class="metric-sub">Across 3 Public Datasets</div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    st.subheader("📁 Dataset Summary")
+    with m2:
+        st.markdown(f"""
+        <div class="metric-card card-green">
+            <div class="metric-icon">🌾</div>
+            <div class="metric-title">Agriculture</div>
+            <div class="metric-val">{len(agriculture):,}</div>
+            <div class="metric-sub">Farming & Crop Entries</div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    c1, c2, c3 = st.columns(3)
+    with m3:
+        st.markdown(f"""
+        <div class="metric-card card-red">
+            <div class="metric-icon">🚨</div>
+            <div class="metric-title">Crime Reports</div>
+            <div class="metric-val">{len(crime):,}</div>
+            <div class="metric-sub">Incidents & Case Records</div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    with c1:
-        st.metric(
-            "🌾 Agriculture Records",
-            f"{len(agriculture):,}"
-        )
+    with m4:
+        st.markdown(f"""
+        <div class="metric-card card-purple">
+            <div class="metric-icon">🎓</div>
+            <div class="metric-title">Education</div>
+            <div class="metric-val">{len(education):,}</div>
+            <div class="metric-sub">Institutions & Student Data</div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    with c2:
-        st.metric(
-            "🚨 Crime Records",
-            f"{len(crime):,}"
-        )
+    st.markdown("<br>", unsafe_allow_html=True)
 
-    with c3:
-        st.metric(
-            "🎓 Education Records",
-            f"{len(education):,}"
-        )
+    # State Summary
+    datasets = {"Agriculture": agriculture, "Crime": crime, "Education": education}
+    state_rows = []
+    all_states = set()
+    for df in datasets.values():
+        if not df.empty and "State" in df.columns:
+            all_states.update(df["State"].dropna().unique().tolist())
 
-    # -----------------------------------------------------
-    # STATE COVERAGE
-    # -----------------------------------------------------
+    for st_name in sorted(list(all_states)):
+        for dom_name, df in datasets.items():
+            cnt = int((df["State"] == st_name).sum()) if not df.empty and "State" in df.columns else 0
+            state_rows.append({"State": st_name, "Domain": dom_name, "Count": cnt})
 
-    st.subheader("🇮🇳 State Coverage")
+    state_df = pd.DataFrame(state_rows)
 
-    states = sorted(
-        set(agriculture["State"].dropna().unique())
-        |
-        set(crime["State"].dropna().unique())
-        |
-        set(education["State"].dropna().unique())
-    )
+    c_left, c_right = st.columns([1.2, 1])
 
-    st.write("States included in the datasets:")
+    with c_left:
+        if not state_df.empty:
+            fig_bar = px.bar(
+                state_df,
+                x="State",
+                y="Count",
+                color="Domain",
+                barmode="group",
+                title="📊 Record Distribution by State & Domain",
+                color_discrete_map=DOMAIN_COLORS,
+                template=PLOTLY_TEMPLATE,
+                height=380
+            )
+            fig_bar.update_layout(
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+                margin=dict(l=15, r=15, t=55, b=25),
+                xaxis_title="",
+                yaxis_title="Record Count"
+            )
+            st.plotly_chart(fig_bar, use_container_width=True)
 
-    cols = st.columns(len(states))
-
-    for i, state_name in enumerate(states):
-
-        cols[i].metric(
-            "State",
-            state_name
-        )
-
-    # -----------------------------------------------------
-    # DATASET TABLE
-    # -----------------------------------------------------
-
-    summary = pd.DataFrame({
-        "Domain": [
-            "Agriculture",
-            "Crime",
-            "Education"
-        ],
-        "Records": [
-            len(agriculture),
-            len(crime),
-            len(education)
-        ],
-        "Columns": [
-            len(agriculture.columns),
-            len(crime.columns),
-            len(education.columns)
-        ]
-    })
-
-    st.subheader("📋 Dataset Information")
-
-    st.dataframe(
-        summary,
-        use_container_width=True,
-        hide_index=True
-    )
+    with c_right:
+        if not state_df.empty:
+            tot_by_domain = state_df.groupby("Domain")["Count"].sum().reset_index()
+            fig_pie = px.pie(
+                tot_by_domain,
+                names="Domain",
+                values="Count",
+                hole=0.55,
+                title="🍩 Domain Share of Open Data",
+                color="Domain",
+                color_discrete_map=DOMAIN_COLORS,
+                template=PLOTLY_TEMPLATE,
+                height=380
+            )
+            fig_pie.update_traces(textposition="inside", textinfo="percent+label")
+            fig_pie.update_layout(
+                margin=dict(l=15, r=15, t=55, b=25),
+                showlegend=False
+            )
+            st.plotly_chart(fig_pie, use_container_width=True)
 
 
 # =========================================================
-# AGRICULTURE
+# DOMAIN: AGRICULTURE
 # =========================================================
 
 elif domain == "🌾 Agriculture":
 
-    st.header("🌾 Agriculture Dashboard")
+    st.markdown("### 🌾 Agricultural Production & Cultivation")
+    st.caption("Crop yields, acreage, and farm demographics across districts.")
 
-    # -----------------------------------------------------
-    # FILTERS
-    # -----------------------------------------------------
+    if agriculture.empty:
+        st.warning("⚠️ Agriculture dataset not found at `Data/Agriculture_Cleaned.xlsx`.")
+    else:
+        # Filters
+        f1, f2, f3 = st.columns(3)
+        with f1:
+            st_list = ["All States"] + sorted(agriculture["State"].dropna().unique().tolist()) if "State" in agriculture.columns else ["All States"]
+            sel_state = st.selectbox("🇮🇳 State", st_list, key="agri_st")
 
-    col1, col2 = st.columns(2)
+        filtered_agri = agriculture.copy()
+        if sel_state != "All States":
+            filtered_agri = filtered_agri[filtered_agri["State"] == sel_state]
 
-    with col1:
+        with f2:
+            dt_list = ["All Districts"] + sorted(filtered_agri["District"].dropna().unique().tolist()) if "District" in filtered_agri.columns else ["All Districts"]
+            sel_district = st.selectbox("🏙️ District", dt_list, key="agri_dist")
 
-        state = st.selectbox(
-            "🇮🇳 Select State",
-            ["All States"] +
-            sorted(
-                agriculture["State"]
-                .dropna()
-                .unique()
-                .tolist()
-            ),
-            key="agriculture_state"
-        )
+        if sel_district != "All Districts":
+            filtered_agri = filtered_agri[filtered_agri["District"] == sel_district]
 
-    filtered = agriculture.copy()
+        with f3:
+            yr_list = ["All Years"] + sorted(filtered_agri["Year"].dropna().astype(str).unique().tolist()) if "Year" in filtered_agri.columns else ["All Years"]
+            sel_year = st.selectbox("📅 Year", yr_list, key="agri_yr")
 
-    if state != "All States":
+        if sel_year != "All Years":
+            filtered_agri = filtered_agri[filtered_agri["Year"].astype(str) == sel_year]
 
-        filtered = filtered[
-            filtered["State"] == state
-        ]
+        st.markdown("<br>", unsafe_allow_html=True)
 
-    with col2:
+        # KPIs
+        prod_val = filtered_agri["Production_Tonnes"].sum() if "Production_Tonnes" in filtered_agri.columns else 0
+        area_val = filtered_agri["Area_Cultivated_Hectares"].sum() if "Area_Cultivated_Hectares" in filtered_agri.columns else 0
+        farmers_val = filtered_agri["Farmers_Count"].sum() if "Farmers_Count" in filtered_agri.columns else 0
 
-        district = st.selectbox(
-            "🏙️ Select District",
-            ["All Districts"] +
-            sorted(
-                filtered["District"]
-                .dropna()
-                .unique()
-                .tolist()
-            ),
-            key="agriculture_district"
-        )
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("📋 Data Records", f"{len(filtered_agri):,}")
+        k2.metric("🌾 Production (Tonnes)", f"{prod_val:,.0f}")
+        k3.metric("🚜 Cultivated Area (Ha)", f"{area_val:,.0f}")
+        k4.metric("👨‍🌾 Farmers Count", f"{farmers_val:,.0f}")
 
-    if district != "All Districts":
+        st.markdown("<br>", unsafe_allow_html=True)
 
-        filtered = filtered[
-            filtered["District"] == district
-        ]
+        # Charts
+        c1, c2 = st.columns([1.2, 1])
 
-    # -----------------------------------------------------
-    # YEAR FILTER
-    # -----------------------------------------------------
+        with c1:
+            if "District" in filtered_agri.columns and "Production_Tonnes" in filtered_agri.columns:
+                dist_prod = (
+                    filtered_agri.groupby("District")["Production_Tonnes"]
+                    .sum()
+                    .reset_index()
+                    .sort_values(by="Production_Tonnes", ascending=False)
+                    .head(15)
+                )
+                fig_prod = px.bar(
+                    dist_prod,
+                    x="District",
+                    y="Production_Tonnes",
+                    title="📈 Top Districts by Production (Tonnes)",
+                    color="Production_Tonnes",
+                    color_continuous_scale="Greens",
+                    template=PLOTLY_TEMPLATE,
+                    height=400
+                )
+                fig_prod.update_layout(xaxis_tickangle=-45, coloraxis_showscale=False)
+                st.plotly_chart(fig_prod, use_container_width=True)
 
-    years = sorted(
-        filtered["Year"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    )
+        with c2:
+            if "Crop" in filtered_agri.columns and "Production_Tonnes" in filtered_agri.columns:
+                crop_df = (
+                    filtered_agri.groupby("Crop")["Production_Tonnes"]
+                    .sum()
+                    .reset_index()
+                    .sort_values(by="Production_Tonnes", ascending=False)
+                    .head(8)
+                )
+                fig_crop = px.pie(
+                    crop_df,
+                    names="Crop",
+                    values="Production_Tonnes",
+                    title="🌱 Production Share by Top Crops",
+                    hole=0.45,
+                    template=PLOTLY_TEMPLATE,
+                    height=400
+                )
+                fig_crop.update_traces(textposition="inside", textinfo="percent+label")
+                st.plotly_chart(fig_crop, use_container_width=True)
 
-    year = st.selectbox(
-        "📅 Select Year",
-        ["All Years"] + years,
-        key="agriculture_year"
-    )
-
-    if year != "All Years":
-
-        filtered = filtered[
-            filtered["Year"].astype(str) == year
-        ]
-
-    st.markdown("---")
-
-    # -----------------------------------------------------
-    # KPI CARDS
-    # -----------------------------------------------------
-
-    c1, c2, c3, c4 = st.columns(4)
-
-    c1.metric(
-        "Records",
-        f"{len(filtered):,}"
-    )
-
-    c2.metric(
-        "Production (Tonnes)",
-        f"{filtered['Production_Tonnes'].sum():,.0f}"
-    )
-
-    c3.metric(
-        "Cultivated Area",
-        f"{filtered['Area_Cultivated_Hectares'].sum():,.0f}"
-    )
-
-    c4.metric(
-        "Farmers",
-        f"{filtered['Farmers_Count'].sum():,.0f}"
-    )
-
-    # -----------------------------------------------------
-    # AGRICULTURAL PRODUCTION
-    # -----------------------------------------------------
-
-    st.subheader("📈 Agricultural Production")
-
-    production = (
-        filtered
-        .groupby("District")["Production_Tonnes"]
-        .sum()
-        .reset_index()
-        .sort_values(
-            "Production_Tonnes",
-            ascending=False
-        )
-    )
-
-    fig = px.bar(
-        production,
-        x="District",
-        y="Production_Tonnes",
-        title="Production by District",
-        labels={
-            "District": "District",
-            "Production_Tonnes": "Production (Tonnes)"
-        }
-    )
-
-    fig.update_layout(
-        xaxis_tickangle=-45
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    # -----------------------------------------------------
-    # CROP ANALYSIS
-    # -----------------------------------------------------
-
-    if "Crop" in filtered.columns:
-
-        crop_data = (
-            filtered
-            .groupby("Crop")["Production_Tonnes"]
-            .sum()
-            .reset_index()
-            .sort_values(
-                "Production_Tonnes",
-                ascending=False
-            )
-        )
-
-        fig2 = px.bar(
-            crop_data,
-            x="Crop",
-            y="Production_Tonnes",
-            title="Production by Crop"
-        )
-
-        st.plotly_chart(
-            fig2,
-            use_container_width=True
-        )
-
-    # -----------------------------------------------------
-    # DATA TABLE
-    # -----------------------------------------------------
-
-    st.subheader("📋 Agriculture Data")
-
-    st.dataframe(
-        filtered,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    # -----------------------------------------------------
-    # DOWNLOAD
-    # -----------------------------------------------------
-
-    csv = filtered.to_csv(index=False)
-
-    st.download_button(
-        "⬇️ Download Agriculture Data",
-        csv,
-        "Agriculture_Filtered.csv",
-        "text/csv",
-        key="download_agriculture"
-    )
+        # Table & Download
+        with st.expander("📋 View & Export Filtered Agriculture Data", expanded=False):
+            st.dataframe(filtered_agri, use_container_width=True, hide_index=True)
+            csv_agri = filtered_agri.to_csv(index=False)
+            st.download_button("⬇️ Download CSV", csv_agri, "Agriculture_Filtered.csv", "text/csv")
 
 
 # =========================================================
-# CRIME
+# DOMAIN: CRIME
 # =========================================================
 
 elif domain == "🚨 Crime":
 
-    st.header("🚨 Crime Dashboard")
+    st.markdown("### 🚨 Public Safety & Crime Statistics")
+    st.caption("Tracking case reporting, resolution, and law enforcement metrics.")
 
-    # -----------------------------------------------------
-    # FILTERS
-    # -----------------------------------------------------
+    if crime.empty:
+        st.warning("⚠️ Crime dataset not found at `Data/Crime_Cleaned.xlsx`.")
+    else:
+        # Filters
+        f1, f2, f3 = st.columns(3)
+        with f1:
+            st_list = ["All States"] + sorted(crime["State"].dropna().unique().tolist()) if "State" in crime.columns else ["All States"]
+            sel_state = st.selectbox("🇮🇳 State", st_list, key="crime_st")
 
-    col1, col2 = st.columns(2)
+        filtered_crime = crime.copy()
+        if sel_state != "All States":
+            filtered_crime = filtered_crime[filtered_crime["State"] == sel_state]
 
-    with col1:
+        with f2:
+            dt_list = ["All Districts"] + sorted(filtered_crime["District"].dropna().unique().tolist()) if "District" in filtered_crime.columns else ["All Districts"]
+            sel_district = st.selectbox("🏙️ District", dt_list, key="crime_dist")
 
-        state = st.selectbox(
-            "🇮🇳 Select State",
-            ["All States"] +
-            sorted(
-                crime["State"]
-                .dropna()
-                .unique()
-                .tolist()
-            ),
-            key="crime_state"
-        )
+        if sel_district != "All Districts":
+            filtered_crime = filtered_crime[filtered_crime["District"] == sel_district]
 
-    filtered = crime.copy()
+        with f3:
+            yr_list = ["All Years"] + sorted(filtered_crime["Year"].dropna().astype(str).unique().tolist()) if "Year" in filtered_crime.columns else ["All Years"]
+            sel_year = st.selectbox("📅 Year", yr_list, key="crime_yr")
 
-    if state != "All States":
+        if sel_year != "All Years":
+            filtered_crime = filtered_crime[filtered_crime["Year"].astype(str) == sel_year]
 
-        filtered = filtered[
-            filtered["State"] == state
-        ]
+        st.markdown("<br>", unsafe_allow_html=True)
 
-    with col2:
+        # KPIs
+        reported_val = filtered_crime["Cases_Reported"].sum() if "Cases_Reported" in filtered_crime.columns else 0
+        solved_val = filtered_crime["Cases_Solved"].sum() if "Cases_Solved" in filtered_crime.columns else 0
+        arrests_val = filtered_crime["Arrests"].sum() if "Arrests" in filtered_crime.columns else 0
+        solve_rate = (solved_val / reported_val * 100) if reported_val > 0 else 0
 
-        district = st.selectbox(
-            "🏙️ Select District",
-            ["All Districts"] +
-            sorted(
-                filtered["District"]
-                .dropna()
-                .unique()
-                .tolist()
-            ),
-            key="crime_district"
-        )
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("📋 Total Records", f"{len(filtered_crime):,}")
+        k2.metric("🚨 Cases Reported", f"{reported_val:,.0f}")
+        k3.metric("✅ Cases Solved", f"{solved_val:,.0f}", f"{solve_rate:.1f}% Solved")
+        k4.metric("👮 Total Arrests", f"{arrests_val:,.0f}")
 
-    if district != "All Districts":
+        st.markdown("<br>", unsafe_allow_html=True)
 
-        filtered = filtered[
-            filtered["District"] == district
-        ]
+        # Charts
+        c1, c2 = st.columns([1.2, 1])
 
-    # -----------------------------------------------------
-    # YEAR FILTER
-    # -----------------------------------------------------
+        with c1:
+            if "District" in filtered_crime.columns and "Cases_Reported" in filtered_crime.columns:
+                dist_crime = (
+                    filtered_crime.groupby("District")["Cases_Reported"]
+                    .sum()
+                    .reset_index()
+                    .sort_values(by="Cases_Reported", ascending=True)
+                    .tail(15)
+                )
+                fig_crime = px.bar(
+                    dist_crime,
+                    x="Cases_Reported",
+                    y="District",
+                    orientation="h",
+                    title="📈 Districts by Reported Cases",
+                    color="Cases_Reported",
+                    color_continuous_scale="Reds",
+                    template=PLOTLY_TEMPLATE,
+                    height=430
+                )
+                fig_crime.update_layout(coloraxis_showscale=False, yaxis_title="", xaxis_title="Cases Reported")
+                st.plotly_chart(fig_crime, use_container_width=True)
 
-    years = sorted(
-        filtered["Year"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    )
+        with c2:
+            if "Crime_Type" in filtered_crime.columns and "Cases_Reported" in filtered_crime.columns:
+                type_crime = (
+                    filtered_crime.groupby("Crime_Type")["Cases_Reported"]
+                    .sum()
+                    .reset_index()
+                    .sort_values(by="Cases_Reported", ascending=False)
+                )
+                fig_type = px.pie(
+                    type_crime,
+                    names="Crime_Type",
+                    values="Cases_Reported",
+                    title="🛡️ Incident Breakdown by Crime Type",
+                    hole=0.45,
+                    template=PLOTLY_TEMPLATE,
+                    height=430
+                )
+                fig_type.update_traces(textposition="inside", textinfo="percent+label")
+                st.plotly_chart(fig_type, use_container_width=True)
 
-    year = st.selectbox(
-        "📅 Select Year",
-        ["All Years"] + years,
-        key="crime_year"
-    )
-
-    if year != "All Years":
-
-        filtered = filtered[
-            filtered["Year"].astype(str) == year
-        ]
-
-    st.markdown("---")
-
-    # -----------------------------------------------------
-    # KPI
-    # -----------------------------------------------------
-
-    c1, c2, c3, c4 = st.columns(4)
-
-    c1.metric(
-        "Records",
-        f"{len(filtered):,}"
-    )
-
-    c2.metric(
-        "Cases Reported",
-        f"{filtered['Cases_Reported'].sum():,.0f}"
-    )
-
-    c3.metric(
-        "Cases Solved",
-        f"{filtered['Cases_Solved'].sum():,.0f}"
-    )
-
-    c4.metric(
-        "Arrests",
-        f"{filtered['Arrests'].sum():,.0f}"
-    )
-
-    # -----------------------------------------------------
-    # CASES BY DISTRICT
-    # -----------------------------------------------------
-
-    st.subheader("📈 Reported Cases by District")
-
-    district_crime = (
-        filtered
-        .groupby("District")["Cases_Reported"]
-        .sum()
-        .reset_index()
-        .sort_values(
-            "Cases_Reported",
-            ascending=False
-        )
-    )
-
-    fig = px.bar(
-        district_crime,
-        x="District",
-        y="Cases_Reported",
-        title="Reported Crime Cases by District"
-    )
-
-    fig.update_layout(
-        xaxis_tickangle=-45
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    # -----------------------------------------------------
-    # CRIME TYPE
-    # -----------------------------------------------------
-
-    if "Crime_Type" in filtered.columns:
-
-        crime_type = (
-            filtered
-            .groupby("Crime_Type")["Cases_Reported"]
-            .sum()
-            .reset_index()
-            .sort_values(
-                "Cases_Reported",
-                ascending=False
-            )
-        )
-
-        fig2 = px.bar(
-            crime_type,
-            x="Crime_Type",
-            y="Cases_Reported",
-            title="Cases by Crime Type"
-        )
-
-        st.plotly_chart(
-            fig2,
-            use_container_width=True
-        )
-
-    # -----------------------------------------------------
-    # TABLE
-    # -----------------------------------------------------
-
-    st.subheader("📋 Crime Data")
-
-    st.dataframe(
-        filtered,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    # -----------------------------------------------------
-    # DOWNLOAD
-    # -----------------------------------------------------
-
-    csv = filtered.to_csv(index=False)
-
-    st.download_button(
-        "⬇️ Download Crime Data",
-        csv,
-        "Crime_Filtered.csv",
-        "text/csv",
-        key="download_crime"
-    )
+        # Table & Download
+        with st.expander("📋 View & Export Filtered Crime Data", expanded=False):
+            st.dataframe(filtered_crime, use_container_width=True, hide_index=True)
+            csv_crime = filtered_crime.to_csv(index=False)
+            st.download_button("⬇️ Download CSV", csv_crime, "Crime_Filtered.csv", "text/csv")
 
 
 # =========================================================
-# EDUCATION
+# DOMAIN: EDUCATION
 # =========================================================
 
 elif domain == "🎓 Education":
 
-    st.header("🎓 Education Dashboard")
+    st.markdown("### 🎓 Educational Infrastructure & Enrollment")
+    st.caption("School density, student headcount, teacher workforce, and gender representation.")
 
-    # -----------------------------------------------------
-    # FILTERS
-    # -----------------------------------------------------
+    if education.empty:
+        st.warning("⚠️ Education dataset not found at `Data/Education_Cleaned.xlsx`.")
+    else:
+        # Filters (with verified clean assignments)
+        f1, f2, f3 = st.columns(3)
+        with f1:
+            st_list = ["All States"] + sorted(education["State"].dropna().unique().tolist()) if "State" in education.columns else ["All States"]
+            sel_state = st.selectbox("🇮🇳 State", st_list, key="edu_st")
 
-    col1, col2 = st.columns(2)
+        filtered_edu = education.copy()
+        if sel_state != "All States":
+            filtered_edu = filtered_edu[filtered_edu["State"] == sel_state]
 
-    with col1:
+        with f2:
+            dt_list = ["All Districts"] + sorted(filtered_edu["District"].dropna().unique().tolist()) if "District" in filtered_edu.columns else ["All Districts"]
+            sel_district = st.selectbox("🏙️ District", dt_list, key="edu_dist")
 
-        state = st.selectbox(
-            "🇮🇳 Select State",
-            ["All States"] +
-            sorted(
-                education["State"]
-                .dropna()
-                .unique()
-                .tolist()
-            ),
-            key="education_state"
-        )
+        if sel_district != "All Districts":
+            filtered_edu = filtered_edu[filtered_edu["District"] == sel_district]
 
-    filtered = education.copy()
+        with f3:
+            yr_list = ["All Years"] + sorted(filtered_edu["Year"].dropna().astype(str).unique().tolist()) if "Year" in filtered_edu.columns else ["All Years"]
+            sel_year = st.selectbox("📅 Year", yr_list, key="edu_yr")
 
-    if state != "All States":
+        if sel_year != "All Years":
+            filtered_edu = filtered_edu[filtered_edu["Year"].astype(str) == sel_year]
 
-        filtered = filtered[
-            filtered["State"] == state
-        ]
+        st.markdown("<br>", unsafe_allow_html=True)
 
-    with col2:
+        # KPIs
+        schools_val = filtered_edu["Schools_Count"].sum() if "Schools_Count" in filtered_edu.columns else 0
+        students_val = filtered_edu["Students_Count"].sum() if "Students_Count" in filtered_edu.columns else 0
+        teachers_val = filtered_edu["Teachers_Count"].sum() if "Teachers_Count" in filtered_edu.columns else 0
+        ptr_val = (students_val / teachers_val) if teachers_val > 0 else 0
 
-        district = st.selectbox(
-            "🏙️ Select District",
-            ["All Districts"] +
-            sorted(
-                filtered["District"]
-                .dropna()
-                .unique()
-                .tolist()
-            ),
-            key="education_district"
-        )
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("🏫 Total Schools", f"{schools_val:,.0f}")
+        k2.metric("🎒 Students Enrolled", f"{students_val:,.0f}")
+        k3.metric("👩‍🏫 Total Teachers", f"{teachers_val:,.0f}")
+        k4.metric("📐 Student-Teacher Ratio", f"{ptr_val:.1f} : 1")
 
-    if district != "All Districts":
+        st.markdown("<br>", unsafe_allow_html=True)
 
-        filtered = filtered[
-            filtered["District"] == district
-        ]
+        # Charts
+        c1, c2 = st.columns([1.2, 1])
 
-    # -----------------------------------------------------
-    # YEAR FILTER
-    # -----------------------------------------------------
+        with c1:
+            if "District" in filtered_edu.columns and "Students_Count" in filtered_edu.columns:
+                dist_students = (
+                    filtered_edu.groupby("District")["Students_Count"]
+                    .sum()
+                    .reset_index()
+                    .sort_values(by="Students_Count", ascending=True)
+                    .tail(15)
+                )
+                fig_stud = px.bar(
+                    dist_students,
+                    x="Students_Count",
+                    y="District",
+                    orientation="h",
+                    title="📈 Student Enrollment by District",
+                    color="Students_Count",
+                    color_continuous_scale="Purples",
+                    template=PLOTLY_TEMPLATE,
+                    height=420
+                )
+                fig_stud.update_layout(coloraxis_showscale=False, yaxis_title="", xaxis_title="Students")
+                st.plotly_chart(fig_stud, use_container_width=True)
 
-    years = sorted(
-        filtered["Year"]
-        .dropna()
-        .astype(str)
-        .unique()
-        .tolist()
-    )
+        with c2:
+            has_gender = "Male_Students" in filtered_edu.columns and "Female_Students" in filtered_edu.columns
+            if has_gender:
+                gender_df = pd.DataFrame({
+                    "Gender": ["Male", "Female"],
+                    "Count": [
+                        filtered_edu["Male_Students"].sum(),
+                        filtered_edu["Female_Students"].sum()
+                    ]
+                })
+                fig_gender = px.pie(
+                    gender_df,
+                    names="Gender",
+                    values="Count",
+                    hole=0.55,
+                    title="⚖️ Student Gender Distribution",
+                    color="Gender",
+                    color_discrete_map={"Male": "#3B82F6", "Female": "#EC4899"},
+                    template=PLOTLY_TEMPLATE,
+                    height=420
+                )
+                fig_gender.update_traces(textposition="inside", textinfo="percent+label")
+                st.plotly_chart(fig_gender, use_container_width=True)
 
-    year = st.selectbox(
-        "📅 Select Year",
-        ["All Years"] + years,
-        key="education_year"
-    )
-
-    if year != "All Years":
-
-        filtered = filtered[
-            filtered["Year"].astype(str) == year
-        ]
-
-    st.markdown("---")
-
-    # -----------------------------------------------------
-    # KPI
-    # -----------------------------------------------------
-
-    c1, c2, c3, c4 = st.columns(4)
-
-    c1.metric(
-        "Records",
-        f"{len(filtered):,}"
-    )
-
-    c2.metric(
-        "Schools",
-        f"{filtered['Schools_Count'].sum():,.0f}"
-    )
-
-    c3.metric(
-        "Students",
-        f"{filtered['Students_Count'].sum():,.0f}"
-    )
-
-    c4.metric(
-        "Teachers",
-        f"{filtered['Teachers_Count'].sum():,.0f}"
-    )
-
-    # -----------------------------------------------------
-    # STUDENTS BY DISTRICT
-    # -----------------------------------------------------
-
-    st.subheader("📈 Students by District")
-
-    students = (
-        filtered
-        .groupby("District")["Students_Count"]
-        .sum()
-        .reset_index()
-        .sort_values(
-            "Students_Count",
-            ascending=False
-        )
-    )
-
-    fig = px.bar(
-        students,
-        x="District",
-        y="Students_Count",
-        title="Students by District"
-    )
-
-    fig.update_layout(
-        xaxis_tickangle=-45
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    # -----------------------------------------------------
-    # MALE / FEMALE
-    # -----------------------------------------------------
-
-    gender = pd.DataFrame({
-        "Gender": [
-            "Male",
-            "Female"
-        ],
-        "Students": [
-            filtered["Male_Students"].sum(),
-            filtered["Female_Students"].sum()
-        ]
-    })
-
-    fig2 = px.pie(
-        gender,
-        names="Gender",
-        values="Students",
-        title="Male and Female Students"
-    )
-
-    st.plotly_chart(
-        fig2,
-        use_container_width=True
-    )
-
-    # -----------------------------------------------------
-    # SCHOOL LEVEL
-    # -----------------------------------------------------
-
-    if "School_Level" in filtered.columns:
-
-        school_level = (
-            filtered
-            .groupby("School_Level")["Schools_Count"]
-            .sum()
-            .reset_index()
-        )
-
-        fig3 = px.bar(
-            school_level,
-            x="School_Level",
-            y="Schools_Count",
-            title="Schools by School Level"
-        )
-
-        st.plotly_chart(
-            fig3,
-            use_container_width=True
-        )
-
-    # -----------------------------------------------------
-    # TABLE
-    # -----------------------------------------------------
-
-    st.subheader("📋 Education Data")
-
-    st.dataframe(
-        filtered,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    # -----------------------------------------------------
-    # DOWNLOAD
-    # -----------------------------------------------------
-
-    csv = filtered.to_csv(index=False)
-
-    st.download_button(
-        "⬇️ Download Education Data",
-        csv,
-        "Education_Filtered.csv",
-        "text/csv",
-        key="download_education"
-    )
+        # Table & Download
+        with st.expander("📋 View & Export Filtered Education Data", expanded=False):
+            st.dataframe(filtered_edu, use_container_width=True, hide_index=True)
+            csv_edu = filtered_edu.to_csv(index=False)
+            st.download_button("⬇️ Download CSV", csv_edu, "Education_Filtered.csv", "text/csv")
 
 
 # =========================================================
 # FOOTER
 # =========================================================
 
-st.markdown("---")
-
-st.caption(
-    "Civic Open Data Dashboard | Agriculture • Crime • Education"
-)
+st.markdown("""
+<div class="footer">
+    Civic Open Data Dashboard • Andhra Pradesh, Telangana, Karnataka • Built with Streamlit & Plotly
+</div>
+""", unsafe_allow_html=True)
